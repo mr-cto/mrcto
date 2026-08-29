@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export type FeatureVariant = "prototype" | "custom" | "cleanup" | "handoff";
@@ -11,6 +12,7 @@ export type FeatureCardProps = {
   description: string;
   highlights: string[];
   buttonText: string;
+  buttonHref?: string;
   variant: FeatureVariant;
   size?: "sm" | "md" | "lg";
   className?: string;
@@ -93,6 +95,7 @@ export default function FeatureCard({
   description,
   highlights,
   buttonText,
+  buttonHref,
   variant,
   size = "md",
   className,
@@ -163,15 +166,29 @@ export default function FeatureCard({
             </div>
           )}
           <div className="flex justify-center mt-4">
-            <Button
-              className={`font-bold rounded-full shadow-2xl transition-all duration-500 hover:scale-110 hover:brightness-125 active:scale-95 ${buttonClass} ${classes.button}`}
-              style={{
-                letterSpacing: "0.07em",
-                boxShadow: "0 0 40px 10px rgba(255,255,255,0.15)",
-              }}
-            >
-              {buttonText}
-            </Button>
+            {buttonHref ? (
+              <Link href={buttonHref} passHref>
+                <Button
+                  className={`font-bold rounded-full shadow-2xl transition-all duration-500 hover:scale-110 hover:brightness-125 active:scale-95 ${buttonClass} ${classes.button}`}
+                  style={{
+                    letterSpacing: "0.07em",
+                    boxShadow: "0 0 40px 10px rgba(255,255,255,0.15)",
+                  }}
+                >
+                  {buttonText}
+                </Button>
+              </Link>
+            ) : (
+              <Button
+                className={`font-bold rounded-full shadow-2xl transition-all duration-500 hover:scale-110 hover:brightness-125 active:scale-95 ${buttonClass} ${classes.button}`}
+                style={{
+                  letterSpacing: "0.07em",
+                  boxShadow: "0 0 40px 10px rgba(255,255,255,0.15)",
+                }}
+              >
+                {buttonText}
+              </Button>
+            )}
           </div>
         </div>
       </div>
